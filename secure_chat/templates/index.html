@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Secure Chat — E2EE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1>🔐 Secure Chat — E2EE (RSA-OAEP + AES-GCM)</h1>
+
+  <section>
+    <h2>1) Create / Load Keys</h2>
+    <input id="username" placeholder="Choose a username" />
+    <button id="generateKeys">Generate Keys</button>
+    <button id="exportPriv">Export Private Key</button>
+    <input id="importFile" type="file" accept=".json" style="display:none">
+    <button id="importPriv">Import Private Key</button>
+    <pre id="keyStatus">No keys found. Click 'Generate Keys'.</pre>
+  </section>
+
+  <section>
+    <h2>2) Chat</h2>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input id="recipient" placeholder="Recipient username" />
+      <button id="loadHistory">Load History</button>
+    </div>
+    <div id="chatLog"></div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input id="messageBox" placeholder="Type a message…" />
+      <button id="sendBtn">Send</button>
+    </div>
+  </section>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
